@@ -2,7 +2,7 @@
 
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-SSMS-blue)](https://www.microsoft.com/en-us/sql-server)
 [![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)](https://powerbi.microsoft.com/)
-[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-orange)](https://www.kaggle.com/)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-orange)](https://www.kaggle.com/datasets/yasserh/loan-default-dataset)
 
 ## Project Overview
 
@@ -108,6 +108,14 @@ This shows why looking only at the headline default rate can miss important conc
 
 ---
 
+### 5. Executive Summary
+
+![Executive Summary](screenshots/05_executive_summary.png.png)
+
+This page brings the three hypothesis results together with the key portfolio numbers and the recommended areas for further review.
+
+---
+
 ## 🧭 Executive Summary — Credit Risk Review
 
 > **2019 Mortgage Portfolio · 148,670 Loans · 24.64% Default Rate · $11.7B Defaulted-Loan Exposure**
@@ -174,7 +182,7 @@ The analysis tested three areas of portfolio risk: **credit-score separation, re
 | 🏦 Loans Reviewed | **148,670** |
 | 📉 Portfolio Default Rate | **24.64%** |
 | 💰 Defaulted-Loan Exposure | **$11.7B** |
-| 🎯 Average Credit Score | **699** |
+| 🎯 Average Credit Score | **700** |
 | 📏 H1 Default-Rate Spread | **1.25pp** |
 | 🌎 South vs North Default Gap | **4.12pp** |
 | ⚠️ 100–120% LTV Default Rate | **80.59%** |
@@ -220,14 +228,14 @@ This keeps filtering consistent across the dashboard and separates descriptive f
 |---|---|
 | Total Loans Reviewed | 148,670 |
 | Portfolio Default Rate | 24.64% |
-| Defaulted Loan Exposure | $11.7B |
-| Avg Credit Score | 699 |
+| Defaulted-Loan Exposure | $11.7B |
+| Avg Credit Score | 700 |
 | Avg LTV | 73.26% |
 | Avg Interest Rate | 4.05% |
 | Avg DTI | 37.73% |
-| Avg Income | $6,885 |
+| Avg Monthly Income | $6,885 |
 
-> **Defaulted Loan Exposure** represents the total loan amount associated with loans marked as defaulted in the dataset. It should not be interpreted as realised accounting loss because recovery and loss-given-default data are not available.
+> **Defaulted-Loan Exposure** represents the total loan amount associated with loans marked as defaulted in the dataset. It should not be interpreted as realised accounting loss because recovery and loss-given-default data are not available.
 
 ---
 
@@ -238,7 +246,7 @@ This keeps filtering consistent across the dashboard and separates descriptive f
 | SQL Server / SSMS | Database setup, staging, cleaning, validation, EDA and analytical queries |
 | Power BI Desktop | Star schema, DAX measures and 5-page dashboard |
 | T-SQL | CTEs, subqueries, window functions, statistical functions and `BULK INSERT` |
-| DAX | Default Rate %, Defaulted Loan Exposure, Avg Interest Rate, Avg LTV, H1 Spread and At-Risk Exposure |
+| DAX | Default Rate %, Defaulted-Loan Exposure, Avg Interest Rate, Avg LTV, H1 Spread and At-Risk Exposure |
 
 ---
 
@@ -375,7 +383,7 @@ The 10% scenario recalculates DTI for currently performing loans and identifies 
 
 ## Data Source
 
-**Dataset:** [Loan Default — Kaggle](https://www.kaggle.com/)  
+**Dataset:** [Loan Default Dataset — Kaggle](https://www.kaggle.com/datasets/yasserh/loan-default-dataset)  
 **Rows:** 148,670  
 **Raw Columns:** 34  
 **Year:** 2019
@@ -396,6 +404,15 @@ Based on the analysis, three areas would be worth reviewing further:
    Loans above 100% LTV show much higher default rates, while the income-shock scenario also highlights substantial exposure among borrowers that could move above a 50% DTI threshold.
 
 These recommendations are based on patterns observed in this dataset and would require further validation before being used for real lending, underwriting or pricing decisions.
+
+---
+
+## Limitations
+
+- Findings are **associations, not causal effects**, and are based on single-variable segmentation. No statistical significance testing was applied.
+- Missing values in fields such as `property_value` and `rate_of_interest` may not be random, which could influence LTV and pricing results.
+- Recovery and loss-given-default data are not available, so exposure figures do not represent realised losses.
+- A multivariate approach (e.g. logistic regression across LTV, DTI, region and credit score) would be the natural next step to test which factors drive default.
 
 ---
 
