@@ -2,7 +2,7 @@
 
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-SSMS-blue)](https://www.microsoft.com/en-us/sql-server)
 [![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)](https://powerbi.microsoft.com/)
-[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-orange)](https://www.kaggle.com/)
+[![Dataset](https://img.shields.io/badge/Dataset-Kaggle-orange)](https://www.kaggle.com/datasets/yasserh/loan-default-dataset)
 
 ## Project Overview
 
@@ -44,7 +44,7 @@ The analysis focused on three questions:
 
 ### 1. Portfolio Overview
 
-![Portfolio Overview](screenshots/01_portfolio_overview.png.png)
+![Portfolio Overview](screenshots/01_portfolio_overview.png)
 
 This page gives the starting point for the analysis: **148.67K loans**, a **24.64% default rate**, approximately **$11.7B in defaulted-loan exposure**, and an average credit score of **699.79**.
 
@@ -56,7 +56,7 @@ The purpose of this page is to establish the overall portfolio before looking at
 
 ### 2. Credit Score Model Integrity
 
-![Credit Score Model Integrity](screenshots/02_h1_credit_score.png.png)
+![Credit Score Model Integrity](screenshots/02_h1_credit_score.png)
 
 This page compares default rates across eight 50-point credit score bands.
 
@@ -74,7 +74,7 @@ The result suggests that credit score provides **very little discriminatory powe
 
 ### 3. Regional Pricing Alignment
 
-![Regional Rate Mispricing](screenshots/03_h2_rate_mispricing.png.png)
+![Regional Rate Mispricing](screenshots/03_h2_rate_mispricing.png)
 
 This page compares average interest rates with observed default rates by region.
 
@@ -92,7 +92,7 @@ The main finding is that **regional interest rates do not appear closely aligned
 
 ### 4. Hidden Stress Exposure
 
-![Hidden Stress Exposure](screenshots/04_h3_stress_exposure.png.png)
+![Hidden Stress Exposure](screenshots/04_h3_stress_exposure.png)
 
 This page looks at default risk and defaulted-loan exposure by loan-to-value band.
 
@@ -105,6 +105,14 @@ The page also includes an income-shock scenario.
 With a **10% fall in income**, 21,269 currently performing loans representing approximately **$7.06B** in loan exposure would move above a 50% DTI threshold.
 
 This shows why looking only at the headline default rate can miss important concentrations of risk.
+
+---
+
+### 5. Executive Summary
+
+![Executive Summary](screenshots/05_executive_summary.png)
+
+This page brings the three hypothesis results together with the key portfolio numbers and recommended areas for further review.
 
 ---
 
@@ -174,7 +182,7 @@ The analysis tested three areas of portfolio risk: **credit-score separation, re
 | 🏦 Loans Reviewed | **148,670** |
 | 📉 Portfolio Default Rate | **24.64%** |
 | 💰 Defaulted-Loan Exposure | **$11.7B** |
-| 🎯 Average Credit Score | **699** |
+| 🎯 Average Credit Score | **700** |
 | 📏 H1 Default-Rate Spread | **1.25pp** |
 | 🌎 South vs North Default Gap | **4.12pp** |
 | ⚠️ 100–120% LTV Default Rate | **80.59%** |
@@ -206,7 +214,7 @@ Together, the findings suggest that **credit-risk segmentation, regional pricing
 
 ## Power BI Data Model
 
-![Power BI Star Schema](screenshots/06_powerbi_data_model.png.png)
+![Power BI Star Schema](screenshots/06_powerbi_data_model.png)
 
 The Power BI model uses a star-schema structure, with the main loan dataset connected to supporting dimension tables.
 
@@ -220,14 +228,14 @@ This keeps filtering consistent across the dashboard and separates descriptive f
 |---|---|
 | Total Loans Reviewed | 148,670 |
 | Portfolio Default Rate | 24.64% |
-| Defaulted Loan Exposure | $11.7B |
-| Avg Credit Score | 699 |
+| Defaulted-Loan Exposure | $11.7B |
+| Avg Credit Score | 700 |
 | Avg LTV | 73.26% |
 | Avg Interest Rate | 4.05% |
 | Avg DTI | 37.73% |
-| Avg Income | $6,885 |
+| Avg Monthly Income | $6,885 |
 
-> **Defaulted Loan Exposure** represents the total loan amount associated with loans marked as defaulted in the dataset. It should not be interpreted as realised accounting loss because recovery and loss-given-default data are not available.
+> **Defaulted-Loan Exposure** represents the total loan amount associated with loans marked as defaulted in the dataset. It should not be interpreted as realised accounting loss because recovery and loss-given-default data are not available.
 
 ---
 
@@ -238,7 +246,7 @@ This keeps filtering consistent across the dashboard and separates descriptive f
 | SQL Server / SSMS | Database setup, staging, cleaning, validation, EDA and analytical queries |
 | Power BI Desktop | Star schema, DAX measures and 5-page dashboard |
 | T-SQL | CTEs, subqueries, window functions, statistical functions and `BULK INSERT` |
-| DAX | Default Rate %, Defaulted Loan Exposure, Avg Interest Rate, Avg LTV, H1 Spread and At-Risk Exposure |
+| DAX | Default Rate %, Defaulted-Loan Exposure, Avg Interest Rate, Avg LTV, H1 Spread and At-Risk Exposure |
 
 ---
 
@@ -250,27 +258,27 @@ bank-loan-credit-risk-review-Portfolio-1/
 ├── DATA_DICTIONARY.md
 ├── KEY_FINDINGS.md
 ├── LICENSE
-├── Phase2_SQL_Analysis with headers.sql
+├── Phase2_SQL_Analysis.sql
 ├── BankLoanCreditRisk.pbix
 │
 ├── data/
 │   ├── Loan_Default.csv
-│   └── Cleaned dataset LoanData with headers.csv
+│   └── Clean_LoanData.csv
 │
 └── screenshots/
-    ├── 01_portfolio_overview.png.png
-    ├── 02_h1_credit_score.png.png
-    ├── 03_h2_rate_mispricing.png.png
-    ├── 04_h3_stress_exposure.png.png
-    ├── 05_executive_summary.png.png
-    └── 06_powerbi_data_model.png.png
+    ├── 01_portfolio_overview.png
+    ├── 02_h1_credit_score.png
+    ├── 03_h2_rate_mispricing.png
+    ├── 04_h3_stress_exposure.png
+    ├── 05_executive_summary.png
+    └── 06_powerbi_data_model.png
 ```
 
 ---
 
 ## SQL Phase — What Was Built
 
-The SQL script (`Phase2_SQL_Analysis with headers.sql`) covers the full workflow from raw data to analysis:
+The SQL script (`Phase2_SQL_Analysis.sql`) covers the full workflow from raw data to analysis:
 
 1. **Database Setup** — creates the `BankLoanCreditRisk` database
 2. **Raw Staging Table** — `dbo.Raw_LoanData` preserves the source structure
@@ -375,7 +383,7 @@ The 10% scenario recalculates DTI for currently performing loans and identifies 
 
 ## Data Source
 
-**Dataset:** [Loan Default — Kaggle](https://www.kaggle.com/)  
+**Dataset:** [Loan Default Dataset — Kaggle](https://www.kaggle.com/datasets/yasserh/loan-default-dataset)  
 **Rows:** 148,670  
 **Raw Columns:** 34  
 **Year:** 2019
@@ -396,6 +404,15 @@ Based on the analysis, three areas would be worth reviewing further:
    Loans above 100% LTV show much higher default rates, while the income-shock scenario also highlights substantial exposure among borrowers that could move above a 50% DTI threshold.
 
 These recommendations are based on patterns observed in this dataset and would require further validation before being used for real lending, underwriting or pricing decisions.
+
+---
+
+## Limitations
+
+- Findings are **associations, not causal effects**, and are based on single-variable segmentation. No statistical significance testing was applied.
+- Missing values in fields such as `property_value` and `rate_of_interest` may not be random, which could influence LTV and pricing results.
+- Recovery and loss-given-default data are not available, so exposure figures do not represent realised losses.
+- A multivariate approach (e.g. logistic regression across LTV, DTI, region and credit score) would be the natural next step to test which factors drive default.
 
 ---
 
