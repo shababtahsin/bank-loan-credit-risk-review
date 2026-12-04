@@ -1,0 +1,33 @@
+# Power BI lock files
+*.pbix.lock
+
+# Windows system files
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Mac system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Large data files (link to Kaggle in README instead)
+# Uncomment the line below if Loan_Default.csv exceeds GitHub's 100MB limit
+# data/Loan_Default.csv
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# Excel temp files
+~$*.xlsx
+~$*.xls
+
+# Log files
+*.log
