@@ -1,60 +1,152 @@
 # Bank Loan Credit Risk & Pricing Integrity Review — 2019 Portfolio
 
-![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-blue) ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow) ![Portfolio](https://img.shields.io/badge/Project-Credit%20Risk-green)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-blue)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
+![Portfolio](https://img.shields.io/badge/Project-Credit%20Risk-green)
 
-## Executive Overview
+## 1. Executive Overview
 
-An end-to-end business analytics portfolio project simulating a credit risk review for a mortgage lending institution. The analysis examines **148,670 loan records** to evaluate credit score differentiation, regional pricing alignment and financial vulnerability across loan-to-value (LTV) segments.
+An end-to-end business analytics project simulating an independent credit risk review for a mortgage lending institution.
 
-SQL Server is used for data cleaning, exploratory analysis and reusable reporting logic. Power BI delivers a five-page interactive dashboard and an income-shock sensitivity analysis for executive decision-making.
+The analysis examines 148,670 loan records to evaluate credit score effectiveness, regional pricing alignment and concentrations of financial vulnerability.
 
-| Portfolio KPI | Result |
-|---|---:|
-| Total loans reviewed | 148,670 |
-| Portfolio default rate | 24.64% |
-| Defaulted loan exposure | $11.70 billion |
-| Average credit score | 699.79 |
+SQL Server supports data engineering, exploratory analysis and reusable analytical reporting. Power BI delivers a five-page interactive executive dashboard, including an income-shock sensitivity simulation.
 
-Defaulted loan exposure is the sum of loan amounts associated with defaulted records, not realised losses or outstanding balances.
+## 2. Business Problem
 
-![Portfolio overview](BI_screenshots/01.portfolio_overview.png)
+Does the existing credit scoring system adequately differentiate default risk, does regional loan pricing reflect observed credit risk, and which loan segments demonstrate elevated financial vulnerability?
 
-## Business Problem and Key Findings
+### Research Hypotheses
 
-| Hypothesis | Verdict | Evidence |
+| Hypothesis | Research Objective | Verdict |
 |---|---|---|
-| H1 — Higher credit scores are associated with lower default rates | NOT SUPPORTED | Default rates range from 24.06% to 25.31%, a spread of just 1.25 percentage points. |
-| H2 — Regional interest rates align with observed default risk | NOT SUPPORTED | South has the lowest average rate (4.04%) but the third-highest default rate (26.63%), 4.12 percentage points above North. |
-| H3 — Higher LTV ratios are associated with elevated default risk | SUPPORTED | Default rates reach 80.79% at 100–120% LTV and 99.93% above 120% within the screened population. |
+| H1 — Credit Scoring Integrity | Higher credit scores are associated with lower default rates | NOT SUPPORTED |
+| H2 — Regional Pricing Alignment | Regional interest rates align with observed default risk | NOT SUPPORTED |
+| H3 — Hidden Stress Exposure | Higher LTV ratios are associated with elevated default risk | SUPPORTED |
 
-### H1 — Credit Scoring Integrity
+## 3. Portfolio KPIs
 
-The highest credit score band (850–900) records a 25.31% default rate, compared with 24.55% for the lowest band (500–549). The narrow spread indicates limited differentiation in observed default risk across the eight score bands. This does not establish that the underlying credit scoring model has no predictive power.
+| Key Performance Indicator | Result |
+|---|---:|
+| Total Loans Reviewed | 148,670 |
+| Portfolio Default Rate | 24.64% |
+| Defaulted Loan Exposure | $11.70 billion |
+| Average Credit Score | 699.79 |
 
-**Business implication:** Validate score discrimination and calibration and investigate additional borrower and loan characteristics before relying on credit scores for risk-based pricing.
+The headline KPIs were independently reconciled between SQL Server and Power BI.
 
-![Credit scoring analysis](BI_screenshots/02.Is%20the%20Credit%20Scoring%20Model%20Working%20%28H1%29.png)
+Defaulted loan exposure represents the original loan amounts associated with defaulted records, not realised financial losses or outstanding loan balances.
 
-### H2 — Regional Pricing Alignment
+---
 
-| Region | Loans | Average interest rate | Default rate |
+## 4. Power BI Dashboard
+
+### Page 1 — Portfolio Overview
+
+![Portfolio Overview](screenshots/01.portfolio_overview.png)
+
+#### Statistical Representation
+
+- KPI cards summarise total loans, default rate, defaulted loan exposure and average credit score.
+- Regional charts compare loan volumes and observed default rates.
+- A donut chart represents the distribution of loans across loan-purpose categories.
+
+#### Business Relevance
+
+Establishes the size, composition and baseline credit risk of the portfolio before investigating individual borrower and loan segments.
+
+#### Business Implications
+
+Approximately one in four loan records is classified as defaulted. The portfolio overview provides management with a baseline against which regional and segment-level risk can be evaluated.
+
+---
+
+### Page 2 — Is the Credit Scoring Model Working? (H1)
+
+![Credit Scoring Model Integrity](screenshots/02.Is%20the%20Credit%20Scoring%20Model%20Working%20%28H1%29.png)
+
+#### Statistical Representation
+
+- Default rates are compared across eight credit score bands.
+- Credit score bands are ranked according to observed default risk.
+- The maximum-to-minimum default-rate spread measures the degree of separation between bands.
+
+| Metric | Result |
+|---|---:|
+| Maximum Default Rate | 25.31% |
+| Minimum Default Rate | 24.06% |
+| Default-Rate Spread | 1.25 percentage points |
+| Highest Credit Score Band Default Rate | 25.31% |
+| Lowest Credit Score Band Default Rate | 24.55% |
+
+#### Business Relevance
+
+Credit scores are commonly used to support borrower risk assessment, underwriting and risk-based pricing. Effective differentiation between higher-risk and lower-risk borrowers is therefore commercially important.
+
+#### Business Implications
+
+The narrow default-rate spread indicates limited differentiation across the observed credit score bands.
+
+The highest credit score band also records a higher default rate than the lowest band.
+
+Management should investigate additional borrower characteristics and undertake further credit score validation before relying heavily on credit scores for pricing decisions.
+
+These descriptive findings do not establish that the underlying credit scoring model has no predictive power.
+
+**H1 Verdict: NOT SUPPORTED**
+
+---
+
+### Page 3 — Is Risk Mispriced by Region? (H2)
+
+![Regional Pricing Alignment](screenshots/03.Is%20Risk%20Mispriced%20by%20Region%20%28H2%29.png)
+
+#### Statistical Representation
+
+Regional average interest rates are compared against observed default rates to assess pricing alignment.
+
+| Region | Total Loans | Average Interest Rate | Default Rate |
 |---|---:|---:|---:|
 | North-East | 1,235 | 4.06% | 30.45% |
 | Central | 8,697 | 4.07% | 27.54% |
 | South | 64,016 | 4.04% | 26.63% |
 | North | 74,722 | 4.05% | 22.51% |
 
-South's average interest rate is 0.01 percentage points below North's, despite a 4.12 percentage-point higher observed default rate. North-East accounts for only 0.83% of the portfolio and warrants caution in comparisons.
+#### Business Relevance
 
-**Business implication:** Investigate pricing differences while controlling for borrower characteristics, loan characteristics and missing-rate selection bias. The descriptive comparison does not establish systematic underpricing.
+Risk-based pricing seeks to ensure that lending returns adequately compensate for borrower credit risk.
 
-![Regional pricing analysis](BI_screenshots/03.Is%20Risk%20Mispriced%20by%20Region%20%28H2%29.png)
+Comparing regional interest rates and observed default rates helps identify potential pricing inconsistencies requiring further investigation.
 
-### H3 — Hidden Stress Exposure
+#### Business Implications
 
-The LTV analysis uses 147,599 records passing the project's screening rule, excluding 1,071 records.
+South records the lowest average interest rate despite having a default rate 4.12 percentage points higher than North.
 
-| LTV band | Observed default rate |
+The observed regional pricing differences do not closely track default risk.
+
+South is particularly relevant because it represents 64,016 loan records.
+
+A more comprehensive risk-adjusted pricing analysis should control for borrower characteristics, loan characteristics and missing interest-rate observations before recommending pricing changes.
+
+North-East represents only 0.83% of the portfolio, warranting caution in regional comparisons.
+
+**H2 Verdict: NOT SUPPORTED**
+
+---
+
+### Page 4 — Where Is the Hidden Stress? (H3)
+
+![Hidden Stress Exposure](screenshots/04.Is%20Risk%20Mispriced%20by%20Region%20%28H2%29.png)
+
+#### Statistical Representation
+
+The dashboard compares default rates and defaulted loan exposure across seven loan-to-value bands.
+
+An interactive income-shock parameter estimates loan exposure associated with performing loans whose adjusted debt-to-income ratio exceeds 50%.
+
+The LTV analysis includes 147,599 records passing the project's reliability screening rule and excludes 1,071 records.
+
+| LTV Band | Observed Default Rate |
 |---|---:|
 | 0–20% | 37.31% |
 | 20–40% | 38.26% |
@@ -64,84 +156,346 @@ The LTV analysis uses 147,599 records passing the project's screening rule, excl
 | 100–120% | 80.79% |
 | Above 120% through 150% | 99.93% |
 
-The 80–100% LTV band holds the largest screened defaulted loan exposure, approximately $3.69 billion. Default rates increase sharply above 100% LTV.
+#### Business Relevance
 
-**Income-shock simulation:** A 10% income reduction, assuming unchanged debt payments, produces approximately $7.06 billion in loan exposure among performing loans with screened LTV and available DTI whose adjusted DTI exceeds 50%. The calculation includes loans already above 50% DTI before the shock. It is a sensitivity scenario, not a forecast of losses or defaults. The dashboard screenshot shows a 9% shock with the same displayed result.
+Loan-to-value ratios provide an indication of collateral exposure, while debt-to-income ratios provide an indication of borrower affordability.
 
-**Business implication:** Prioritise high-LTV segments for enhanced monitoring and review affordability under alternative income scenarios.
+Analysing both measures allows management to investigate concentrations of credit risk that may not be visible in headline portfolio statistics.
 
-See the fourth dashboard screenshot in [BI_screenshots](BI_screenshots/) for the interactive stress analysis.
+#### Business Implications
 
-## Executive Recommendations
+Observed default rates increase substantially above 100% LTV.
 
-1. Review credit score discrimination and calibration using appropriate validation data.
-2. Investigate regional pricing alignment using risk-adjusted analysis.
-3. Prioritise high-LTV segments for targeted credit risk monitoring.
-4. Validate income-shock assumptions and data quality before operational implementation.
+The 80–100% LTV band contains the largest concentration of screened defaulted loan exposure, approximately $3.69 billion.
 
-![Executive summary](BI_screenshots/05.Executive%20Summary%20%E2%80%94%20Risk%20Verdicts.png)
+This demonstrates the distinction between default frequency and monetary exposure: the segment with the highest default rate does not necessarily carry the largest total loan exposure.
 
-## Technical Implementation
+Management should prioritise high-LTV segments for enhanced monitoring and investigate affordability vulnerabilities under alternative income scenarios.
+
+**H3 Verdict: SUPPORTED**
+
+#### Income-Shock Sensitivity Analysis
+
+The Power BI dashboard includes an interactive scenario parameter that allows users to simulate reductions in borrower income.
+
+The adjusted debt-to-income ratio is calculated as:
+
+Adjusted DTI = Original DTI / (1 − Income Shock)
+
+Under a 10% income-reduction scenario, approximately $7.06 billion in performing loan amounts is associated with borrowers whose adjusted DTI exceeds 50%.
+
+The calculation:
+
+- Assumes unchanged debt payments.
+- Includes performing loans with available DTI and screened LTV.
+- Includes loans already above 50% DTI before the shock.
+- Excludes defaulted loans.
+
+This represents scenario-based exposure, not a prediction of future defaults or realised losses.
+
+---
+
+### Page 5 — Executive Summary and Risk Verdicts
+
+![Executive Summary](screenshots/05.Executive%20Summary%20%E2%80%94%20Risk%20Verdicts.png)
+
+#### Statistical Representation
+
+The executive summary consolidates the three hypothesis verdicts, key portfolio indicators, analytical findings and recommended management actions.
+
+#### Business Relevance
+
+Senior stakeholders require a consolidated view of portfolio risk without having to interpret individual SQL queries or detailed analytical tables.
+
+#### Business Implications
+
+The findings identify three areas requiring management attention:
+
+1. Limited observed credit score differentiation.
+2. Potential inconsistencies between regional pricing and observed default risk.
+3. Elevated default risk and substantial monetary exposure across particular LTV segments.
+
+The dashboard supports the prioritisation of further risk investigations, credit model validation and targeted portfolio monitoring.
+
+---
+
+## 5. Power BI Data Model
+
+The dashboard uses a dimensional model centred around the loan-level fact table.
+
+```mermaid
+flowchart TD
+
+    A["Dim_CreditScoreBand"] --> F["Fact_Loans"]
+    B["Dim_Borrower"] --> F
+    C["Dim_LoanPurpose"] --> F
+    D["Dim_LTVBand"] --> F
+    E["Dim_Region"] --> F
+    G["Dim_SecurityType"] --> F
+
+    H["Income Shock %"] -. "Scenario parameter used by DAX" .-> I["At-Risk Exposure Measure"]
+    F -. "Loan records" .-> I
+```
+
+The diagram is a schematic representation of the reviewed Power BI model rather than a screenshot of Model view.
+
+### Fact Table
+
+| Table | Description |
+|---|---|
+| Fact_Loans | Loan-level records containing financial measures, borrower characteristics, default status and derived risk indicators |
+
+### Dimension Tables
+
+| Dimension | Relationship Key | Analytical Purpose |
+|---|---|---|
+| Dim_CreditScoreBand | credit_score_band | Credit score segmentation |
+| Dim_Borrower | Gender | Borrower gender analysis |
+| Dim_LoanPurpose | loan_type | Loan type segmentation |
+| Dim_LTVBand | LTV_band | Collateral risk segmentation |
+| Dim_Region | Region | Geographic risk and pricing analysis |
+| Dim_SecurityType | Secured_by | Loan security segmentation |
+
+### Relationship Structure
+
+- Many-to-one relationships from fact to dimension.
+- Single-direction filtering from dimensions to the fact table.
+- Disconnected income-shock parameter for scenario calculations.
+
+Loan purpose, age and occupancy analysis should use the appropriate fact-level attributes rather than assuming these characteristics are uniquely determined by loan type or gender.
+
+Full dimension-key integrity remains subject to further validation.
+
+### Business Value of the Data Model
+
+The dimensional model supports consistent filtering, reusable measures and interactive investigation of portfolio risk across multiple analytical segments.
+
+---
+
+## 6. Technical Architecture
+
+```mermaid
+flowchart LR
+
+    A["Raw CSV Dataset"] --> B["SQL Server Staging"]
+    B --> C["Data Cleaning"]
+    C --> D["Clean Loan Data"]
+    D --> E["Exploratory Data Analysis"]
+    E --> F["Hypothesis Analysis"]
+    F --> G["SQL Views and Stored Procedure"]
+
+    A --> H["Power Query"]
+    H --> I["Power BI Data Model"]
+    I --> J["DAX Measures"]
+    J --> K["Interactive Dashboard"]
+    G --> L["SQL and Power BI Reconciliation"]
+    K --> L
+    L --> M["Executive Findings"]
+```
+
+---
+
+## 7. Data Preparation and Quality Assurance
+
+The data preparation process was designed to preserve the original source records while improving analytical consistency.
+
+### Data Cleaning
+
+- Import the original dataset into a SQL staging table.
+- Standardise categorical fields.
+- Replace selected missing categorical values with Unknown.
+- Impute missing property values using regional medians.
+- Impute missing income using regional medians.
+- Retain missing interest rates and DTI values rather than introducing unsupported estimates.
+- Recalculate loan-to-value ratios.
+- Construct credit score and LTV bands.
+- Flag unreliable LTV observations.
+
+### Data Validation
+
+| Validation | Result |
+|---|---:|
+| Total Loan Records | 148,670 |
+| Reliable LTV Records | 147,599 |
+| Unreliable LTV Records | 1,071 |
+
+The full portfolio is retained for headline portfolio analysis.
+
+The screened population is used for the relevant LTV and income-shock analyses.
+
+Power Query transformation logic was aligned with the SQL cleaning methodology to reconcile LTV results across the two platforms.
+
+---
+
+## 8. SQL Implementation
+
+The SQL script provides an end-to-end analytical workflow covering:
+
+1. Database creation and schema preparation.
+2. Raw data acquisition and staging.
+3. Data cleaning and transformation.
+4. Exploratory data analysis.
+5. Credit score segmentation.
+6. Regional pricing and risk analysis.
+7. LTV exposure and stress analysis.
+8. Reusable reporting objects.
+9. Executive analytical reporting.
+
+### SQL Techniques
+
+| Technique | Application |
+|---|---|
+| BULK INSERT | Raw CSV acquisition |
+| CASE | Risk segmentation and conditional calculations |
+| GROUP BY | Portfolio aggregation |
+| JOIN | Combining analytical datasets |
+| CTE | Multi-stage analytical calculations |
+| ROW_NUMBER | Risk ranking |
+| PERCENTILE_CONT | Regional median imputation |
+| Aggregate Functions | Portfolio and segment-level KPIs |
+| Views | Reusable analytical reporting |
+| Stored Procedure | Consolidated executive risk briefing |
+
+### Reusable SQL Reporting Objects
+
+| Database Object | Purpose |
+|---|---|
+| dbo.vw_CreditScoreModelIntegrity | Credit score default rates and risk ranking |
+| dbo.vw_RegionalPricingRisk | Regional interest-rate and default-risk comparison |
+| dbo.usp_ExecutiveRiskBriefing | Consolidated hypothesis assessment and scenario reporting |
+
+---
+
+## 9. Tools and Technologies
 
 | Tool | Application |
 |---|---|
-| SQL Server / SSMS | Database setup, staging, cleaning, EDA, segmentation, reusable views and stored procedure |
-| T-SQL | BULK INSERT, CASE, CTEs, joins, window functions, PERCENTILE_CONT and aggregations |
-| Power Query | Data transformation and alignment of LTV screening and imputation logic with SQL |
-| Power BI / DAX | Dimensional model, interactive visuals, calculated measures and income-shock what-if parameter |
+| SQL Server | Database management and analytical processing |
+| SQL Server Management Studio | T-SQL development and execution |
+| T-SQL | Data cleaning, transformation and risk analysis |
+| Power Query | Data transformation and preparation |
+| Power BI Desktop | Dimensional modelling and interactive reporting |
+| DAX | Dynamic KPIs and income-shock calculations |
+| GitHub | Project documentation and version control |
 
-### Data Preparation and Quality Assurance
+---
 
-- Preserve the original source CSV and import into `dbo.Raw_LoanData`.
-- Create `dbo.Clean_LoanData` with categorical standardisation and regional median imputation for missing property values and income.
-- Retain missing interest rates and DTI rather than invent values for analysis.
-- Recalculate LTV and screen records outside 0–150% for H3 analysis; retain the full portfolio for headline KPIs.
-- Construct credit score bands and LTV bands for segmentation.
-- Reconcile total loans, default rate, defaulted loan exposure and average credit score between SQL and Power BI.
+## 10. Strategic Recommendations
 
-### Reusable SQL Reporting
+### Credit Risk Management
 
-| Database object | Purpose |
+Investigate the limited observed default-rate differentiation across credit score bands and undertake formal credit model validation.
+
+### Commercial Pricing
+
+Perform risk-adjusted regional pricing analysis before implementing changes to lending rates.
+
+### Portfolio Risk Monitoring
+
+Prioritise high-LTV segments for enhanced monitoring and investigate concentrations of defaulted loan exposure.
+
+### Financial Stress Testing
+
+Expand affordability sensitivity analysis across alternative income scenarios and validate the assumptions before operational implementation.
+
+### Data Governance
+
+Maintain documented cleaning decisions, consistent analytical definitions and reconciliation procedures across reporting platforms.
+
+---
+
+## 11. Business Value Delivered
+
+This project demonstrates how business analytics can support financial decision-making through:
+
+- Identification of potential weaknesses in credit risk segmentation.
+- Investigation of regional pricing inconsistencies.
+- Quantification of observed defaulted loan exposure.
+- Identification of high-risk collateral segments.
+- Interactive borrower affordability sensitivity analysis.
+- Reusable SQL reporting infrastructure.
+- Executive communication of complex financial findings.
+- Cross-platform reconciliation of key portfolio indicators.
+
+The project provides decision-support capabilities rather than claiming realised financial savings or improvements in lending performance.
+
+---
+
+## 12. Repository Contents
+
+| File | Description |
 |---|---|
-| `dbo.vw_CreditScoreModelIntegrity` | Score-band default rates and risk ranking |
-| `dbo.vw_RegionalPricingRisk` | Regional pricing and default-risk comparison |
-| `dbo.usp_ExecutiveRiskBriefing` | Executive hypothesis assessment and scenario analysis |
+| [SQL Analysis](Portfolio_1_SQL_Analysis%20new.sql) | End-to-end T-SQL analysis |
+| [Power BI Dashboard](BankLoanCreditRisk.pbix) | Interactive five-page executive dashboard |
+| [Raw Dataset](data/Loan_Default.csv) | Original source records |
+| [Cleaned Dataset](data/Cleaned%20dataset%20LoanData%20with%20headers.csv) | Cleaned loan records |
+| [Problem Statement](problem_statement.docx) | Business problem and analytical objectives |
+| [Data Dictionary](DATA_DICTIONARY.md) | Field definitions and cleaning methodology |
+| [Key Findings](KEY_FINDINGS.md) | Detailed analytical findings |
+| [Dashboard Screenshots](screenshots/) | Power BI dashboard visualisations |
 
-## Repository Contents
+---
 
-| File | Purpose |
+## 13. Reproducing the Analysis
+
+1. Download the repository files.
+2. Open the SQL script in SQL Server Management Studio.
+3. Update the BULK INSERT directory to match the local dataset location.
+4. Review database and table creation statements before executing against a fresh environment.
+5. Execute the relevant analytical sections.
+6. Open the PBIX file in Power BI Desktop.
+7. Update Power Query source paths if required.
+8. Compare the SQL and Power BI headline metrics.
+
+---
+
+## 14. Data Source
+
+| Attribute | Description |
 |---|---|
-| [Portfolio_1_SQL_Analysis_Final.sql](Portfolio_1_SQL_Analysis_Final.sql) | End-to-end T-SQL analysis |
-| [BankLoanCreditRisk.pbix](BankLoanCreditRisk.pbix) | Interactive Power BI report |
-| `Loan_Default.csv` | Original source data |
-| `Clean_LoanData.csv` | SQL-cleaned loan records |
-| `vw_CreditScoreModelIntegrity.csv` | H1 view export |
-| `vw_RegionalPricingRisk.csv` | H2 view export |
-| [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | Field definitions and cleaning decisions |
-| [KEY_FINDINGS.md](KEY_FINDINGS.md) | Detailed evidence and recommendations |
-| [BI_screenshots/](BI_screenshots/) | Five dashboard pages |
+| Source | Kaggle Loan Default Dataset |
+| Portfolio Year | 2019 |
+| Total Records | 148,670 |
+| Original Columns | 34 |
+| Analytical Domain | Mortgage Lending and Credit Risk |
 
-## Reproducing the Analysis
+Dataset redistribution permissions and the original dataset URL should be independently confirmed.
 
-1. Download the repository files and open the SQL script in SQL Server Management Studio.
-2. Update the `BULK INSERT` source path to the location of `Loan_Default.csv` accessible to your SQL Server instance.
-3. Review database and table creation statements before running against a fresh environment. Do not run setup blindly against an existing database.
-4. Execute the relevant SQL sections and compare the results with the documented metrics.
-5. Open the PBIX in Power BI Desktop. Update local source paths in Power Query if refreshing the report on a different machine.
+---
 
-## Data Source and Limitations
+## 15. Analytical Limitations
 
-Source: Kaggle Loan Default dataset, 2019 portfolio, 148,670 records and 34 source fields. The exact dataset URL and redistribution terms should be confirmed before public redistribution.
+- This is a simulated portfolio consulting engagement, not an actual commissioned banking engagement.
+- Historical associations do not establish causation.
+- Observed default rates do not establish individual future default probabilities.
+- Defaulted loan amounts do not represent realised financial losses.
+- Missing interest-rate and DTI observations may influence analytical results.
+- Regional median imputation may introduce estimation bias.
+- The LTV screening threshold is a project-specific analytical assumption.
+- Regional pricing comparisons do not establish systematic underpricing or discriminatory lending.
+- Income-shock analysis assumes unchanged debt payments and does not forecast actual defaults.
+- Headline portfolio KPIs were reconciled between SQL and Power BI. Full dimension-key integrity and local execution of the revised SQL script require further verification.
 
-- This is a simulated portfolio engagement, not work commissioned by a real bank.
-- Historical associations do not establish causation, regulatory breaches or future default probabilities.
-- Missing interest-rate and DTI values may affect comparisons and stress-test coverage.
-- Regional median imputation and the LTV screening threshold may influence results; the threshold is a project assumption, not a universal lending standard.
-- The income-shock scenario assumes fixed debt payments and is not a forecast of realised losses.
-- Headline KPIs were reconciled in SQL and Power BI; revised SQL execution and full dimension-key integrity require further verification.
+---
+
+## 16. Executive Conclusion
+
+The analysis identifies limited credit score differentiation, potential regional pricing inconsistencies and elevated observed default risk among high-LTV loan segments.
+
+These findings demonstrate the importance of evaluating credit risk segmentation, pricing alignment and financial vulnerability together rather than treating them as independent business problems.
+
+The combination of SQL Server and Power BI provides a reusable analytical framework for investigating portfolio risk and communicating findings to senior stakeholders.
+
+The ultimate objective is to support better-informed lending decisions, strengthen portfolio risk management and protect long-term profitability.
+
+---
 
 ## Author
 
-**Shah Tahsin** — Business & Data Analytics | SQL Server · Power BI
+**Shah Tahsin**
+
+Business & Data Analytics
+
+SQL Server | T-SQL | Power BI | DAX | Business Intelligence
 
 [GitHub Profile](https://github.com/shababtahsin)
